@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Bank</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Demo Bank</h1>
+    <div id="user-bar" hidden>
+      <span data-testid="welcome"></span>
+      <button type="button" id="logout" data-testid="logout">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-view" aria-labelledby="login-title">
+      <h2 id="login-title">Log in</h2>
+      <form id="login-form" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" data-testid="username">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" data-testid="password">
+        <button type="submit" data-testid="login-button">Log in</button>
+        <p role="alert" class="error" data-testid="login-error"></p>
+      </form>
+      <p class="hint">Demo users: <code>alice</code> / <code>Alice#2024</code>, <code>bob</code> / <code>Bob#2024</code></p>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <h2>Your accounts</h2>
+      <ul id="accounts" data-testid="accounts"></ul>
+
+      <h2>Transfer money</h2>
+      <form id="transfer-form" novalidate>
+        <label for="from">From</label>
+        <select id="from" data-testid="transfer-from"></select>
+        <label for="to">To account</label>
+        <input id="to" placeholder="ACC-1234" data-testid="transfer-to">
+        <label for="amount">Amount (EUR)</label>
+        <input id="amount" inputmode="decimal" data-testid="transfer-amount">
+        <label for="description">Description</label>
+        <input id="description" maxlength="140" data-testid="transfer-description">
+        <button type="submit" data-testid="transfer-button" disabled>Send</button>
+        <p role="alert" class="error" data-testid="transfer-error"></p>
+        <p role="status" class="success" data-testid="transfer-success"></p>
+      </form>
+
+      <h2>Transaction history</h2>
+      <label for="history-account">Account</label>
+      <select id="history-account" data-testid="history-account"></select>
+      <table data-testid="transactions">
+        <thead><tr><th>Date</th><th>Description</th><th>Counterparty</th><th class="num">Amount</th><th class="num">Balance</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p data-testid="no-transactions" hidden>No transactions yet.</p>
+    </section>
+  </main>
+</body>
+</html>
