@@ -1,0 +1,27 @@
+{
+  "name": "bank-app-tests",
+  "version": "1.0.0",
+  "description": "Demo banking app with API, E2E, security and accessibility test automation (Playwright + TypeScript)",
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:security": "playwright test --project=security",
+    "test:e2e": "playwright test --project=e2e",
+    "test:smoke": "playwright test --grep @smoke",
+    "typecheck": "tsc -p .",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
